@@ -1,0 +1,82 @@
+{
+  "Pages": {
+    "index.html": {
+      "status": 200,
+      "bytes": 16419,
+      "sha256": "76811907c5f57df909a7c2c81e0d64bdd6060a9dc941090e6338da1b66962136"
+    },
+    "generated/version.json": {
+      "status": 200,
+      "bytes": 294,
+      "sha256": "db2c588be13720052403cb26724992d05059668b85dcea6ef1e667013ec4c35e",
+      "version": {
+        "commit": "b4e84c9f913d57aa4664b73a21018cb509746411",
+        "built_at": "2026-12-10T19:51:18.061443+00:00",
+        "data_sha256": "1d26668371b79a2d1819872cc3f43bc476c208f790859e715b00c3a76adda3a4",
+        "cache_key": "13ddcec26cf23e1cf63fb51a2c69033c522b20f5977713a917a1e7bbc4b613b0",
+        "dirty": false
+      }
+    },
+    "generated/metrics.csv": {
+      "status": 200,
+      "bytes": 285,
+      "sha256": "9b2e244a49553936fb2b22da6631923815b2ad23a0c529e25912161ef06d0c40",
+      "csv": "model,Brier,Log loss,ROC-AUC,AP,Accuracy,F1\nRF,0.05388078993442155,0.1893651825445304,0.996049973889825,0.9970313479914048,0.9590931493346476,0.9644843816859221\nRF + Beta,0.02181605830909443,0.08822737720437321,0.996049973889825,0.9970313479914047,0.9733859043863973,0.975914362176628\n"
+    },
+    "generated/calibration.png": {
+      "status": 200,
+      "bytes": 76079,
+      "sha256": "4c8585e237cb95c0e41fdc884753c2c2f7245d9a91f53729eda614c1b019bb11"
+    },
+    "methodology/": {
+      "status": 200,
+      "bytes": 23097,
+      "sha256": "0e6f54023d0170b597bf18964acfca0fcf3d5f93e6571c0e581b5490c471ae85"
+    },
+    "search/search_index.json": {
+      "status": 200,
+      "bytes": 49350,
+      "sha256": "76a870a82a874da6bde31c9a03a336a0cf3a0af7e1c86584a996814cf6a4e5ed"
+    }
+  },
+  "Helios": {
+    "index.html": {
+      "status": 200,
+      "bytes": 16410,
+      "sha256": "1d29893964f45c72b83da236a1431ea0baf167ec63276feb6cd4d6229545f5e0"
+    },
+    "generated/version.json": {
+      "status": 200,
+      "bytes": 294,
+      "sha256": "4e2c84022ad75727263141224574d5365454a46345ae6ba6392035bfc9899dd1",
+      "version": {
+        "commit": "b4e84c9f913d57aa4664b73a21018cb509746411",
+        "built_at": "2026-12-10T19:51:21.924551+00:00",
+        "data_sha256": "1d26668371b79a2d1819872cc3f43bc476c208f790859e715b00c3a76adda3a4",
+        "cache_key": "13ddcec26cf23e1cf63fb51a2c69033c522b20f5977713a917a1e7bbc4b613b0",
+        "dirty": false
+      }
+    },
+    "generated/metrics.csv": {
+      "status": 200,
+      "bytes": 285,
+      "sha256": "9b2e244a49553936fb2b22da6631923815b2ad23a0c529e25912161ef06d0c40",
+      "csv": "model,Brier,Log loss,ROC-AUC,AP,Accuracy,F1\nRF,0.05388078993442155,0.1893651825445304,0.996049973889825,0.9970313479914048,0.9590931493346476,0.9644843816859221\nRF + Beta,0.02181605830909443,0.08822737720437321,0.996049973889825,0.9970313479914047,0.9733859043863973,0.975914362176628\n"
+    },
+    "generated/calibration.png": {
+      "status": 200,
+      "bytes": 76079,
+      "sha256": "4c8585e237cb95c0e41fdc884753c2c2f7245d9a91f53729eda614c1b019bb11"
+    },
+    "methodology/": {
+      "status": 200,
+      "bytes": 23088,
+      "sha256": "92294e8101e486c1fd957d3b546ac578350dd92016d5b8dccd4aa96b2ef6c5e5"
+    },
+    "search/search_index.json": {
+      "status": 200,
+      "bytes": 49350,
+      "sha256": "bc5b22a563d4a6212ed1a0f3c8a4642ccfb276d41004432c265cd4d931234663"
+    }
+  }
+}

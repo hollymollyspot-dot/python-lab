@@ -1,0 +1,10 @@
+{
+  "http_status": 200,
+  "math_count": 2,
+  "russian_search_hits": 4,
+  "external_requests_blocked": [
+    "https://api.github.com/repos/hollymollyspot-dot/python-lab/releases/latest",
+    "https://api.github.com/repos/hollymollyspot-dot/python-lab"
+  ],
+  "test": "all external browser requests denied"
+}

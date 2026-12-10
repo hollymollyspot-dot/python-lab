@@ -1,7 +1,7 @@
 # Отчёт по заданию 1. Генераторы статических сайтов для публикации результатов исследований
 
 **ИТМО · 2026**
-**Варианты Т2 и Р3.** Статус на 10 декабря: локальный проект и эксперимент выполнены, новая публикация и скриншоты Actions ещё не подтверждены.
+**Варианты Т2 и Р3.** Статус на 10 декабря: эксперимент, сборка, обе публикации и контролируемая смена данных проверены.
 
 ## Цель и постановка задачи
 
@@ -9,9 +9,9 @@
 
 ## Ссылки и статус
 
-- [Основной репозиторий](https://github.com/hollymollyspot-dot/python-lab) — исходная версия загружена; доработка в локальной ветке `scientific-pipeline` с резервной веткой `backup/pre-rework-2026-12-10`.
-- [GitHub Pages](https://hollymollyspot-dot.github.io/python-lab/) — прежний URL HTTP 200; текущая версия не подтверждена.
-- Старый сайт на Helios — HTTP 200, не новый сайт. Планируемый отдельный каталог `public_html/python-lab`, URL после проверки логина и пути; не считать опубликованным.
+- [Основной репозиторий](https://github.com/hollymollyspot-dot/python-lab) — доработка в main, предыдущая версия сохранена в `backup/pre-rework-2026-12-10`.
+- [GitHub Pages](https://hollymollyspot-dot.github.io/python-lab/) — HTTP 200, актуальность подтверждена по commit и SHA-256.
+- Helios — HTTP 200, актуальная публикация в отдельном каталоге `public_html/python-lab`. Персональный URL указан в экземпляре отчёта для сдачи; в публичном репозитории не раскрывается.
 - [Workflow Actions](.github/workflows/ci.yml) — код с комментариями, три job. [Запуски Actions](https://github.com/hollymollyspot-dot/python-lab/actions).
 
 ## Ход работы — все 14 пунктов
@@ -24,12 +24,12 @@
 | 4 | Все версии установленных пакетов зафиксированы в requirements.txt; .gitignore исключает сборку, кэш, окружения. `pip check` успешен. |
 | 5 | MkDocs 1.6.1, Material 9.5.44, семь разделов сайта. |
 | 6 | `nox -s build` и строгая сборка успешны; `mkdocs serve` проверен HTTP 200 под `/python-lab/`. |
-| 7 | Репозиторий клонирован; локальный commit сохраняет историю, push требует GitHub-авторизации. |
-| 8 | Workflow готов; Pages source должен быть GitHub Actions, текущая настройка не подтверждена. Официальный deploy использует архив и OIDC, gh-pages push — отдельную ветку готовых файлов. |
-| 9 | Старый сайт отвечает 200; Вход по SSH на Windows подтверждён автором; автоматическая доставка ещё не проверена. |
-| 10 | Две независимые deploy-job после успешной сборки; отдельный SSH deploy-ключ и known_hosts; секреты не в Git. Реальный запуск ожидается. |
+| 7 | История сохранена, коммиты и push в main подтверждены Actions. |
+| 8 | Workflow выполнен, Pages опубликован через GitHub Actions. Официальный deploy использует архив и OIDC, gh-pages push — отдельную ветку готовых файлов. |
+| 9 | Вход по SSH и rsync подтверждены, выделенный каталог доступен; автоматический деплой проверен. |
+| 10 | Две независимые deploy-job после успешной сборки; отдельный SSH deploy-ключ и known_hosts; секреты не в Git. [Реальный успешный запуск](https://github.com/hollymollyspot-dot/python-lab/actions/runs/48631771653). |
 | 11 | Отдельный SITE_URL для двух сборок, относительные directory URLs; локальный подкаталог проверен. |
-| 12 | Локальный healthcheck проверил 200, строку, commit, SHA-256 данных, наличие MathML и локального поискового индекса. Визуальный тест браузера заблокирован отсутствием chromium и HTTP 403 при установке; проверка поиска в браузере ожидается. |
+| 12 | Локальный healthcheck проверил 200, строку, commit, SHA-256 данных, наличие MathML и локального поискового индекса. На обеих площадках получены HTTP 200 и локальный поисковый индекс. В локальном Chromium при блокировке всех внешних запросов найдены 4 результата поиска и 2 формулы MathML; повторный тест на обеих опубликованных площадках подтвердил по 4 результата поиска и 2 формулы, все внешние запросы заблокированы; [протокол](evidence/public-browser.json). |
 | 13 | LICENSE-CODE (MIT), LICENSE-CONTENT (CC BY 4.0), LICENSE-DATA (условия CIC с атрибуцией). |
 | 14 | Три контролируемые ошибки воспроизведены и устранены, логи в evidence; дополнительно повреждение кэша обнаружено. |
 
@@ -73,7 +73,7 @@ Nox → SHA-256 входов → проверка кеш-манифеста → 
 | 3 | 1.3832 | 0.0457 |
 | Среднее | 1.4223 | 0.0500 |
 
-Ускорение этапа расчёта 28,42 раза. Контролируемое удаление каждой десятой строки из временной копии изменило хеш, CSV метрик и PNG; холодный запуск 1,3313 с, повтор 0,0433 с. После повреждения PNG кэш признан невалидным, восстановление 1,4171 с. Контролируемый вариант (9000 входных строк) дал Brier RF 0,051317, RF+Beta 0,023809; Log Loss 0,185097 и 0,095485. [CSV](evidence/demo-v2-metrics.csv), [график](evidence/demo-v2-calibration.png). Публикация изменившегося результата после push пока не наблюдалась.
+Ускорение этапа расчёта 28,42 раза. Контролируемое удаление каждой десятой строки из временной копии изменило хеш, CSV метрик и PNG; холодный запуск 1,3313 с, повтор 0,0433 с. После повреждения PNG кэш признан невалидным, восстановление 1,4171 с. Контролируемый вариант (9000 входных строк) дал Brier RF 0,051317, RF+Beta 0,023809; Log Loss 0,185097 и 0,095485. [CSV](evidence/demo-v2-metrics.csv), [график](evidence/demo-v2-calibration.png). Публикация изменившегося результата после push подтверждена на обеих площадках (таблица ниже).
 
 | Запуск | Полная Nox-сборка без кэша результатов, с | С кэшем, с | Размер сайта, байт | Главная HTML, байт |
 |---:|---:|---:|---:|---:|
@@ -81,12 +81,44 @@ Nox → SHA-256 входов → проверка кеш-манифеста → 
 | 2 | 3.6748 | 2.3095 | 2761918 | 16454 |
 | 3 | 3.4931 | 2.1843 | 2761918 | 16454 |
 
-[Полные замеры](evidence/build-times.csv). Первый чистый Nox build, включая установку пакетов — 42 с по логу. Время внешней доставки измеряется по продолжительности jobs после настоящего запуска; пока не измерено.
+[Полные замеры](evidence/build-times.csv). Первый чистый Nox build, включая установку пакетов — 42 с по логу. Время внешней доставки измерено по первому и последнему timestamp лога каждой deploy-job (без очереди), отдельно — от начала шага deploy до PASS HTTP.
 
-| Площадка | Время деплоя | Новая версия |
+| Запуск / площадка | Вся job, с | Deploy → PASS HTTP, с | Результат |
+|---|---:|---:|---|
+| 48631771653 / Pages | 17,727 | 8,170 | 200 |
+| 48631771653 / Helios | 18,063 | 14,633 | 200 |
+| 48632313486 / Pages | 11,519 | 7,257 | 200 |
+| 48632313486 / Helios | 32,251 | 17,590 | 200 |
+
+В CI исходный расчёт: MISS 1,1864 с, HIT 0,0431 с (run 48630215056); strict MkDocs 0,27 и 0,21 с. Контрольный run 48632313486 — strict 0,36 и 0,33 с, job check-build 74,707 с (полное окружение, включая установку пакетов).
+
+### Реальный push → пересчёт → два сайта
+
+| Параметр | Основная версия | Контролируемый тест (не научный результат) |
 |---|---|---|
-| GitHub Pages | не измерено | не подтверждена |
-| Helios | не измерено | не подтверждена |
+| Коммит | `ac5f3916df3a8fed6f796411ea4da68624bc9157` | `925339b079a774ecc3a76217fd9236c3e8539d62` |
+| Actions | [48631771653](https://github.com/hollymollyspot-dot/python-lab/actions/runs/48631771653) | [48632313486](https://github.com/hollymollyspot-dot/python-lab/actions/runs/48632313486) |
+| Строки входа | 10000 | 9000 |
+| SHA-256 CSV входа | `1d26668371b79a2d1819872cc3f43bc476c208f790859e715b00c3a76adda3a4` | `c2a493f8a2590749fbdf5643a6e0572bef68282e5b5bb4af3b9646b021976a65` |
+| RF Brier | 0,053881 | 0,051317 |
+| Beta Brier | 0,021816 | 0,023809 |
+| RF Log Loss | 0,189365 | 0,185097 |
+| Beta Log Loss | 0,088227 | 0,095485 |
+| SHA-256 PNG | `4c8585e237cb95c0e41fdc884753c2c2f7245d9a91f53729eda614c1b019bb11` | `18de3471e87e04411e54606012243a5333f5dcd5d4c9c275f931079ceea5ef35` |
+
+Независимые HTTP-запросы подтвердили точный commit и SHA-256 данных, побайтовое равенство CSV метрик и PNG между двумя площадками в каждой версии. [Исходная проверка](evidence/baseline-fixed-public.json) и [контролируемая версия](evidence/demo-public.json). Исходный вход возвращён отдельным коммитом `b4e84c9f913d57aa4664b73a21018cb509746411`: [успешный run 48632806568](https://github.com/hollymollyspot-dot/python-lab/actions/runs/48632806568). [Повторная HTTP-проверка](evidence/restored-public.json): оба сайта 200, версия данных исходная, хеши CSV метрик и PNG равны исходным побайтово.
+
+### Скриншоты реальных проверок
+
+![Успешная сборка и два деплоя](evidence/success-full.png)
+
+![Контролируемая проваленная сборка, без деплоя](evidence/controlled-failure.png)
+
+![Формулы при блокировке внешних запросов](evidence/offline-math.png)
+
+![Поиск при блокировке внешних запросов](evidence/offline-search.png)
+
+[Локальный браузерный протокол](evidence/offline-browser.json); [браузерный тест обоих опубликованных сайтов](evidence/public-browser.json). При проксировании в Chromium отключена валидация TLS (локальный CA не установлен); независимая HTTP-проверка HTTPS через urllib с обычной валидацией выполнена отдельно.
 
 ## Отладка: реальные контролируемые тесты
 
@@ -96,7 +128,131 @@ Nox → SHA-256 входов → проверка кеш-манифеста → 
 | `KeyError: "['Duration'] not in index"` | Не хватает обязательного признака | Удалили Duration в копии; exit 1 | Вернуть столбец из исходного CSV, валидировать схему; сборка проходит |
 | `Aborted with 1 warnings in strict mode!` | Несуществующая ссылка | NEGATIVE_TEST=1 добавил nonexistent.md в сгенерированный Markdown; exit 1 | Отключить тест; перегенерировать страницу и пройти strict |
 
-Логи: [метка](evidence/failure-invalid-label.log), [признак](evidence/failure-missing-feature.log), [ссылка](evidence/failure-strict-link.log), [успешная сборка](evidence/nox-build.log). Непреднамеренные проблемы: SSH config/DNS в облачной среде, отсутствие бинарника Chromium, установка Chromium вернула 403; это не ошибки пользовательского сайта. Скриншоты настоящих успешной и проваленной Actions-сборок предстоит получить после авторизации. Не подменять их локальными логами.
+Логи: [метка](evidence/failure-invalid-label.log), [признак](evidence/failure-missing-feature.log), [ссылка](evidence/failure-strict-link.log), [успешная сборка](evidence/nox-build.log). Непреднамеренные проблемы: SSH config/DNS в облачной среде, отсутствие бинарника Chromium, установка Chromium вернула 403; это не ошибки пользовательского сайта. Скриншоты реальных Actions-запусков приведены выше. Отдельно: [контролируемый сбой strict](https://github.com/hollymollyspot-dot/python-lab/actions/runs/48630395909) (битая ссылка, deploy пропущен); [незапланированный сбой](https://github.com/hollymollyspot-dot/python-lab/actions/runs/48630215056) — rsync успешен, но HTTP-запрос раннера 12 раз завершился `TimeoutError: The read operation timed out`. Гипотеза: сетевой маршрут раннера, а не публикация; независимые HTTP-запросы подтвердили 200 и корректный commit. Решение: запрос к публичному URL из SSH-сессии Helios, а не подмена HTTP чтением файлов. Повторный запуск успешен. В Actions остаются информационные предупреждения об устаревании Node.js 20 у закреплённых действий; текущий запуск успешен, версии следует обновлять после проверок.
+
+## Текст конвейера
+
+Полный YAML из проверенной версии с комментариями:
+
+```yaml
+name: Research site
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      demonstrate_failure:
+        description: Controlled broken-link failure; never deploys
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      data_sha: ${{ steps.version.outputs.data_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.16'
+          cache: pip
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Prepare the exact Nox environment before resolving the cache
+        run: nox -s build --install-only
+      - id: cache-key
+        run: |
+          key=$(.nox/build/bin/python -c 'import sys; sys.path.insert(0,"scripts"); from run_experiment import identity,key_for; print(key_for(identity()))')
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      # An immutable cache is restored using the actual computation environment key.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .work/cache
+          key: experiment-${{ steps.cache-key.outputs.key }}
+      - name: Generate and strictly build Pages
+        env:
+          SITE_URL: ${{ vars.PAGES_URL || 'https://hollymollyspot-dot.github.io/python-lab/' }}
+          NEGATIVE_TEST: ${{ inputs.demonstrate_failure && '1' || '0' }}
+        run: nox -s build --no-install
+      - id: version
+        run: echo "data_sha=$(sha256sum data/raw/doh_flows.csv | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site
+      # Separate canonical URL; same result cache. No deploy credentials needed to build.
+      - name: Build Helios variant
+        env:
+          SITE_URL: ${{ vars.HELIOS_URL }}
+          SITE_DIR: .work/helios
+        run: |
+          if [ -z "$SITE_URL" ]; then echo 'HELIOS_URL not set; build preview only'; export SITE_URL='https://example.invalid/python-lab/'; fi
+          nox -s build --no-install
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: helios-site
+          path: .work/helios
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: experiment-results
+          path: docs/generated/
+          retention-days: 7
+  deploy-pages:
+    needs: check-build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - run: python3 scripts/healthcheck.py '${{ steps.deployment.outputs.page_url }}' "$GITHUB_SHA" '${{ needs.check-build.outputs.data_sha }}'
+  deploy-helios:
+    needs: check-build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: helios
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: helios-site
+          path: .work/helios
+      - name: SSH delivery and verification
+        env:
+          HELIOS_HOST: ${{ vars.HELIOS_HOST }}
+          HELIOS_PORT: ${{ vars.HELIOS_PORT }}
+          HELIOS_USER: ${{ vars.HELIOS_USER }}
+          HELIOS_DIR: ${{ vars.HELIOS_DIR }}
+          HELIOS_URL: ${{ vars.HELIOS_URL }}
+          DEPLOY_KEY: ${{ secrets.HELIOS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HELIOS_KNOWN_HOSTS }}
+          EXPECTED_DATA: ${{ needs.check-build.outputs.data_sha }}
+        run: |
+          bash scripts/deploy_helios.sh .work/helios
+
+```
 
 ## Вывод и источники
 
