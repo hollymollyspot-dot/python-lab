@@ -30,7 +30,20 @@ if ($LASTEXITCODE -ne 0) {
     CheckExit
 }
 # No key or token outputs to the chat or repository.
-Get-Content $key -Raw | gh secret set HELIOS_SSH_KEY -R $Repo; CheckExit
-($verified -join "`n") | gh secret set HELIOS_KNOWN_HOSTS -R $Repo; CheckExit
-@{HELIOS_HOST=$SshHost;HELIOS_PORT="$Port";HELIOS_USER=$SshUser;HELIOS_DIR='public_html/python-lab';HELIOS_URL="https://se.ifmo.ru/~$SshUser/python-lab/"}.GetEnumerator() | ForEach-Object { gh variable set $_.Key -b $_.Value -R $Repo; CheckExit }
+# Use cmd file redirection, not a PowerShell-to-native stdin pipeline.
+# The private key itself is never put in command-line arguments.
+Write-Host 'Saving HELIOS_SSH_KEY in GitHub...'
+cmd.exe /d /c ('gh secret set HELIOS_SSH_KEY -R "{0}" < "{1}"' -f $Repo,$key)
+CheckExit
+Write-Host 'HELIOS_SSH_KEY saved.'
+$hostFile=[System.IO.Path]::GetTempFileName()
+try {
+    $verified | Set-Content -LiteralPath $hostFile -Encoding ascii
+    Write-Host 'Saving HELIOS_KNOWN_HOSTS in GitHub...'
+    cmd.exe /d /c ('gh secret set HELIOS_KNOWN_HOSTS -R "{0}" < "{1}"' -f $Repo,$hostFile)
+    CheckExit
+    Write-Host 'HELIOS_KNOWN_HOSTS saved.'
+} finally { Remove-Item -LiteralPath $hostFile -Force }
+Write-Host 'Saving deployment variables in GitHub...'
+@{HELIOS_HOST=$SshHost;HELIOS_PORT="$Port";HELIOS_USER=$SshUser;HELIOS_DIR='public_html/python-lab';HELIOS_URL="https://se.ifmo.ru/~$SshUser/python-lab/"}.GetEnumerator() | ForEach-Object { gh variable set $_.Key -b $_.Value -R $Repo; CheckExit; Write-Host ($_.Key + ' saved.') }
 Write-Host 'Helios settings saved. Ready for the full CI deployment.'
