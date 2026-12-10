@@ -14,3 +14,6 @@ remote="$HELIOS_USER@$HELIOS_HOST"
 ssh "${ssh_opts[@]}" "$remote" "mkdir -p '$HELIOS_DIR' && test -w '$HELIOS_DIR'"
 # Do not delete unrelated pre-existing remote files. New deploy path is dedicated.
 rsync -avz --delay-updates -e "ssh -i $key_dir/key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key_dir/known_hosts -p $HELIOS_PORT" "$1/" "$remote:$HELIOS_DIR/"
+
+# The private key remains only in the temporary directory until the live HTTP check finishes.
+python3 scripts/healthcheck.py "$HELIOS_URL" "$GITHUB_SHA" "$EXPECTED_DATA" --ssh-host "$remote" --ssh-port "$HELIOS_PORT" --ssh-key "$key_dir/key" --known-hosts "$key_dir/known_hosts"
