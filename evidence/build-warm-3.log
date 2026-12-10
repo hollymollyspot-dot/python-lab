@@ -1,0 +1,10 @@
+{"cache": "HIT", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 0.047283522000043376}
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: <PROJECT_ROOT>/.work/tmph1ki0nu7/site
+INFO    -  Documentation built in 0.23 seconds
+PASS: control marker, native MathML, local search index, version, no external scripts/styles
+nox > Running session build
+nox > Reusing existing virtual environment at .nox/build.
+nox > python scripts/build_site.py
+nox > python scripts/audit_site.py
+nox > Session build was successful in 2 seconds.

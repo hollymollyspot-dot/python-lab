@@ -29,3 +29,17 @@ data/raw/*.gz
 
 # Логи
 *.log
+.venv/
+.nox/
+site/
+docs/generated/
+docs/results.md
+docs/version.md
+data/processed/
+
+.work/
+docs/methodology.md
+!evidence/*.log
+pip-metadata-*/
+pip-unpack-*/
+mkdocs_*/

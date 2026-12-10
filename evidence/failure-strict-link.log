@@ -1,0 +1,18 @@
+CONTROLLED TEST: strict-link
+Exit code: 1
+
+{"cache": "HIT", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 0.046013180999977976}
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: <PROJECT_ROOT>/.work/tmpil405_78/site
+WARNING -  Doc file 'methodology.md' contains a link 'nonexistent.md', but the target is not found among documentation files.
+
+Aborted with 1 warnings in strict mode!
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/build_site.py", line 25, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "<PROJECT_ROOT>/scripts/build_site.py", line 23, in main
+    subprocess.run([sys.executable,'-m','mkdocs','build','--strict','--site-dir',os.environ.get('SITE_DIR','site')],check=True,cwd=ROOT)
+  File "<RUNTIME>/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<PROJECT_ROOT>/.nox/build/bin/python', '-m', 'mkdocs', 'build', '--strict', '--site-dir', '<PROJECT_ROOT>/.work/tmpil405_78/site']' returned non-zero exit status 1.

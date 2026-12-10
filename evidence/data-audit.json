@@ -1,0 +1,60 @@
+{
+  "raw_shape": [
+    10000,
+    35
+  ],
+  "raw_classes": {
+    "Malicious": 5000,
+    "Benign": 5000
+  },
+  "raw_feature_duplicate_rows_after_identifiers_removed": 111,
+  "private_hosts": 14,
+  "internal_hosts_with_mixed_labels": 0,
+  "class_time_range": {
+    "Benign": {
+      "min": "2019-12-09 21:53:15",
+      "max": "2020-01-14 20:43:45"
+    },
+    "Malicious": {
+      "min": "2020-03-18 08:03:22",
+      "max": "2020-04-01 23:48:57"
+    }
+  },
+  "duplicate_selected_columns": [],
+  "constant_selected_columns": [],
+  "selected_missing_cells": 21,
+  "selected_infinite_cells": 0,
+  "input_columns": [
+    "Group",
+    "Duration",
+    "FlowBytesSent",
+    "FlowSentRate",
+    "FlowBytesReceived",
+    "FlowReceivedRate",
+    "PacketLengthVariance",
+    "PacketLengthStandardDeviation",
+    "PacketLengthMean",
+    "PacketLengthMedian",
+    "PacketLengthMode",
+    "PacketLengthSkewFromMedian",
+    "PacketLengthSkewFromMode",
+    "PacketLengthCoefficientofVariation",
+    "PacketTimeVariance",
+    "PacketTimeStandardDeviation",
+    "PacketTimeMean",
+    "PacketTimeMedian",
+    "PacketTimeMode",
+    "PacketTimeSkewFromMedian",
+    "PacketTimeSkewFromMode",
+    "PacketTimeCoefficientofVariation",
+    "ResponseTimeTimeVariance",
+    "ResponseTimeTimeStandardDeviation",
+    "ResponseTimeTimeMean",
+    "ResponseTimeTimeMedian",
+    "ResponseTimeTimeMode",
+    "ResponseTimeTimeSkewFromMedian",
+    "ResponseTimeTimeSkewFromMode",
+    "ResponseTimeTimeCoefficientofVariation",
+    "Label"
+  ]
+}

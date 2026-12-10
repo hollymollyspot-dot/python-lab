@@ -1,0 +1,53 @@
+{
+  "input_rows": 10000,
+  "removed_duplicate_rows": 163,
+  "features": [
+    "Duration",
+    "FlowBytesSent",
+    "FlowBytesReceived",
+    "PacketLengthMean",
+    "PacketLengthMedian",
+    "PacketLengthMode",
+    "PacketLengthStandardDeviation",
+    "PacketTimeMean",
+    "PacketTimeMedian",
+    "PacketTimeMode",
+    "PacketTimeStandardDeviation",
+    "ResponseTimeTimeMean",
+    "ResponseTimeTimeMedian",
+    "ResponseTimeTimeMode",
+    "ResponseTimeTimeStandardDeviation"
+  ],
+  "missing_values": 21,
+  "split": {
+    "train": {
+      "rows": 6000,
+      "groups": 6,
+      "classes": {
+        "Benign": 3078,
+        "Malicious": 2922
+      }
+    },
+    "calibration": {
+      "rows": 1808,
+      "groups": 3,
+      "classes": {
+        "Malicious": 941,
+        "Benign": 867
+      }
+    },
+    "test": {
+      "rows": 2029,
+      "groups": 5,
+      "classes": {
+        "Malicious": 1134,
+        "Benign": 895
+      }
+    }
+  },
+  "beta_coefficients": [
+    1.2945274004037544,
+    2.7209152284006874,
+    -6.325618750885436
+  ]
+}

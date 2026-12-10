@@ -1,0 +1,14 @@
+CONTROLLED TEST: invalid-label
+Exit code: 1
+
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>/scripts/run_experiment.py", line 101, in <module>
+    p=argparse.ArgumentParser(); p.add_argument('--data',type=Path,default=DATA); p.add_argument('--cache',type=Path,default=ROOT/'.work/cache'); p.add_argument('--force',action='store_true'); a=p.parse_args(); run(a.data,a.cache,a.force)
+                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/scripts/run_experiment.py", line 93, in run
+    out=Path(tmp); calculate(data,out,ident); (out/'manifest.json').write_text(json.dumps({'key':key,'identity':ident,'files':{f:sha(out/f) for f in FILES}},indent=2),encoding='utf-8')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>/scripts/run_experiment.py", line 57, in calculate
+    if set(df.Label)!= {'Benign','Malicious'}: raise ValueError('Unexpected label set')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Unexpected label set
