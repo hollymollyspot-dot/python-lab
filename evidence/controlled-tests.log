@@ -1,0 +1,8 @@
+{"cache": "HIT", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 0.04442741599996225}
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: <PROJECT_ROOT>/site
+INFO    -  Documentation built in 0.20 seconds
+PASS: control marker, native MathML, local search index, version, no external scripts/styles
+invalid-label expected failure 1
+missing-feature expected failure 1
+strict-link expected failure 1

@@ -1,62 +1,36 @@
-site_name: "НИР: Пассивный анализ трафика и ML-скоринг"
-site_url: https://hollymollyspot-dot.github.io/python-lab/
+site_name: "НИР · Калибровка вероятностей DoH"
+site_url: !ENV [SITE_URL, 'https://hollymollyspot-dot.github.io/python-lab/']
 repo_url: https://github.com/hollymollyspot-dot/python-lab
-repo_name: hollymollyspot-dot/python-lab
-
+use_directory_urls: true
 theme:
   name: material
   language: ru
-  font: false  # Отключаем Google Fonts для полной автономности (используются системные шрифты)
+  font: false
   palette:
-    - scheme: default
-      primary: teal
-      accent: teal
-      toggle:
-        icon: material/brightness-7
-        name: Переключить на тёмную тему
-    - scheme: slate
-      primary: teal
-      accent: teal
-      toggle:
-        icon: material/brightness-4
-        name: Переключить на светлую тему
+    primary: teal
+    accent: teal
   features:
     - navigation.tabs
-    - navigation.sections
     - search.highlight
     - content.code.copy
-    - content.code.annotate
-
 plugins:
   - search:
       lang: ru
-
 markdown_extensions:
-  - pymdownx.arithmatex:
-      generic: true  # Генерирует нативный MathML, не требующий внешних JS-скриптов
-  - pymdownx.highlight:
-      anchor_linenums: true
-      line_spans: __span
-      pygments_lang_class: true
-  - pymdownx.inlinehilite
-  - pymdownx.snippets
-  - pymdownx.superfences
-  - admonition
-  - pymdownx.details
   - tables
   - attr_list
-  - md_in_html
-
-# Блок extra_javascript намеренно удален для соответствия требованию автономности без CDN
-
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.highlight
 nav:
   - Главная: index.md
-  - Результаты (T2, ручной режим): results-manual.md
-  - Результаты (P3, автоконвейер): results.md
-
+  - Методика: methodology.md
+  - Результаты: results.md
+  - Т2: research.md
+  - Р3: pipeline.md
+  - Версия: version.md
+  - Источники: sources.md
 validation:
-  nav:
-    omitted_files: info
   links:
     not_found: warn
     anchors: warn

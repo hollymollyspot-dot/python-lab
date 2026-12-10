@@ -1,0 +1,11 @@
+nox > Running session build
+nox > Creating virtual environment (virtualenv) using python in .nox/build
+nox > python -m pip install -r requirements.txt
+nox > python scripts/build_site.py
+{"cache": "MISS", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 1.4227164790000302}
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: <PROJECT_ROOT>/site
+INFO    -  Documentation built in 0.21 seconds
+nox > python scripts/audit_site.py
+PASS: control marker, native MathML, local search index, version, no external scripts/styles
+nox > Session build was successful in 42 seconds.

@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+data/raw/*.csv -text
+# Preserve measured original CSV evidence; generated CSV uses standard CRLF.
+evidence/*.csv whitespace=cr-at-eol

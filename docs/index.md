@@ -1,18 +1,13 @@
-# Welcome to MkDocs
+# Калибровка вероятностей для зашифрованного трафика
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+**ИТМО · Задание 1, Т2 и Р3**
 
-## Commands
+Воспроизводимый исследовательский сайт по мотивам НИР «Разработка метода динамического включения веб-ресурсов в белые списки по результатам анализа трафика». Эксперимент сравнивает исходные и калиброванные вероятности Random Forest на открытых DoH-данных.
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
+- [Методика](methodology.md) — дизайн, метрики, ограничения.
+- [Результаты](results.md) — вычисленные таблицы и рисунки.
+- [Исследование Т2](research.md) — шесть способов публикации научных результатов.
+- [Конвейер Р3](pipeline.md) — сборка, кэш, доставка.
+- [Версия сборки](version.md) — коммит, время, хеш данных.
 
-## Project layout
-
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
-<!-- RESEARCH-SITE-3960-OK -->
+Контрольная строка: `RESEARCH-SITE-3960-OK`.

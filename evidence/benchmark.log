@@ -1,0 +1,15 @@
+nox > Running session benchmark
+nox > Creating virtual environment (virtualenv) using python in .nox/benchmark
+nox > python -m pip install -r requirements.txt
+nox > python scripts/benchmark.py
+{"cache": "MISS", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 1.412035818999982}
+{"cache": "HIT", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 0.06241601400000718}
+{"cache": "MISS", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 1.4716693960000384}
+{"cache": "HIT", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 0.041984492999972645}
+{"cache": "MISS", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 1.383161613000027}
+{"cache": "HIT", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 0.0456220519999988}
+{"cache": "MISS", "key": "cb53b0ebde85990c57ab402eb0e2856ff62bc717c52dd36d08ff6f0d4635d5af", "seconds": 1.3312746729999958}
+{"cache": "HIT", "key": "cb53b0ebde85990c57ab402eb0e2856ff62bc717c52dd36d08ff6f0d4635d5af", "seconds": 0.04324047000000064}
+{"cache": "MISS", "key": "012084665caa43f8c2c100ce9e9eaa1066181d10dc9e415e3fc59122d36924ed", "seconds": 1.416985210000007}
+PASS: changed data produces new metrics/plot; cache corruption detected; source unchanged
+nox > Session benchmark was successful in 30 seconds.
